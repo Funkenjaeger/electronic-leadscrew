@@ -51,7 +51,7 @@ private:
 
 public:
     UserInterface(ControlPanel *controlPanel, Core *core, FeedTableFactory *feedTableFactory);
-    void init( void );
+    void initHardware( void );
 
     void loop( void );
 };
