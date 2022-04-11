@@ -27,7 +27,7 @@
 #ifndef __SPI_BUS_H
 #define __SPI_BUS_H
 
-#include "F28x_Project.h"
+#include "DSP28x_Project.h"
 
 class SPIBus
 {

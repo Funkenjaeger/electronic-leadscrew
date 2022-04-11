@@ -24,7 +24,7 @@
 // SOFTWARE.
 
 
-#include "F28x_Project.h"
+#include "DSP28x_Project.h"
 #include "Core.h"
 
 

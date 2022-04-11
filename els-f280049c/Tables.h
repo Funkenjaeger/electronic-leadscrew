@@ -27,7 +27,7 @@
 #ifndef __TABLES_H
 #define __TABLES_H
 
-#include "F28x_Project.h"
+#include "DSP28x_Project.h"
 #include "Configuration.h"
 #include "ControlPanel.h"
 

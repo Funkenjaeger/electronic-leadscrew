@@ -27,7 +27,7 @@
 #ifndef __STEPPERDRIVE_H
 #define __STEPPERDRIVE_H
 
-#include "F28x_Project.h"
+#include "DSP28x_Project.h"
 #include "Configuration.h"
 
 

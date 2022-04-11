@@ -6,7 +6,7 @@
  */
 
 #include "SPIBus.h"
-#include "F28x_Project.h"
+#include "DSP28x_Project.h"
 
 // wait for the current serial shift operation to complete
 #define WAIT_FOR_SERIAL while(SpibRegs.SPISTS.bit.INT_FLAG !=1) {}
@@ -21,7 +21,7 @@ void SPIBus :: initHardware(void)
 {
     // Set up slow speed clock
     EALLOW;
-    ClkCfgRegs.LOSPCP.bit.LSPCLKDIV = 0b100; // LPSCLK = SYSCLK/8 = 12.5MHz
+    SysCtrlRegs.LOSPCP.bit.LSPCLK = 0b100; // LPSCLK = SYSCLK/8 = 12.5MHz
     EDIS;
 
     // Set up SPI B
@@ -30,19 +30,19 @@ void SPIBus :: initHardware(void)
     SpibRegs.SPICCR.bit.CLKPOLARITY = 1; // data latched on rising edge
     SpibRegs.SPICTL.bit.CLK_PHASE = 0; // normal clocking scheme
     SpibRegs.SPICTL.bit.MASTER_SLAVE = 1; // master
-    SpibRegs.SPIBRR.bit.SPI_BIT_RATE = 127; // SPI bit rate = LPSCLK/128 ~ 98Kbps
+    SpibRegs.SPIBRR = 127; // SPI bit rate = LPSCLK/128 ~ 98Kbps
     setThreeWire();
     SpibRegs.SPICCR.bit.SPISWRESET = 1; // clear reset state; ready to transmit
 
     EALLOW;
 
     // Set up muxing for SPIB pins
-    GpioCtrlRegs.GPAMUX2.bit.GPIO24 = 0x2;      // select SPIB_SIMO
-    GpioCtrlRegs.GPAGMUX2.bit.GPIO24 = 0x1;
-    GpioCtrlRegs.GPAMUX2.bit.GPIO31 = 0x3;      // select SPIB_SOMI
-    GpioCtrlRegs.GPAGMUX2.bit.GPIO31 = 0x0;
-    GpioCtrlRegs.GPBMUX1.bit.GPIO32 = 0x3;      // select SPIB_CLK
-    GpioCtrlRegs.GPBGMUX1.bit.GPIO32 = 0x0;
+    GpioCtrlRegs.GPAMUX2.bit.GPIO24 = 0x3;      // select SPIB_SIMO
+    //GpioCtrlRegs.GPAGMUX2.bit.GPIO24 = 0x1;
+    GpioCtrlRegs.GPAMUX2.bit.GPIO25 = 0x3;      // select SPIB_SOMI
+    //GpioCtrlRegs.GPAGMUX2.bit.GPIO31 = 0x0;
+    GpioCtrlRegs.GPAMUX2.bit.GPIO26 = 0x3;      // select SPIB_CLK
+    //GpioCtrlRegs.GPBGMUX1.bit.GPIO32 = 0x0;
 
     EDIS;
 }

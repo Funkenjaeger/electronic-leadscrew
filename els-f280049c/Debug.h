@@ -27,7 +27,7 @@
 #ifndef __DEBUG_H
 #define __DEBUG_H
 
-#include "F28x_Project.h"
+#include "DSP28x_Project.h"
 
 class Debug
 {

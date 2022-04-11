@@ -27,9 +27,10 @@
 #ifndef __CONTROL_PANEL_H
 #define __CONTROL_PANEL_H
 
-#include "F28x_Project.h"
+#include "DSP28x_Project.h"
 #include "SPIBus.h"
 
+#define NULL 0
 
 #define ZERO    0b1111110000000000 // 0
 #define ONE     0b0110000000000000 // 1

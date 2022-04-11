@@ -27,7 +27,7 @@
 #ifndef __ENCODER_H
 #define __ENCODER_H
 
-#include "F28x_Project.h"
+#include "DSP28x_Project.h"
 #include "Configuration.h"
 
 #ifdef ENCODER_USE_EQEP1

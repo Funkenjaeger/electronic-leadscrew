@@ -39,36 +39,37 @@ void Encoder :: initHardware(void)
     EALLOW;
 
 #ifdef ENCODER_USE_EQEP1
-    GpioCtrlRegs.GPBPUD.bit.GPIO35 = 0;     // Enable pull-up on GPIO35 (EQEP1A)
-    GpioCtrlRegs.GPBPUD.bit.GPIO37 = 0;     // Enable pull-up on GPIO371 (EQEP1B)
-    GpioCtrlRegs.GPBPUD.bit.GPIO59 = 0;     // Enable pull-up on GPIO59 (EQEP1I)
+    GpioCtrlRegs.GPAPUD.bit.GPIO20 = 0;     // Enable pull-up on EQEP1A
+    GpioCtrlRegs.GPAPUD.bit.GPIO21 = 0;     // Enable pull-up on EQEP1B
+    GpioCtrlRegs.GPAPUD.bit.GPIO23 = 0;     // Enable pull-up on EQEP1I
 
-    GpioCtrlRegs.GPBQSEL1.bit.GPIO35 = 0;   // Sync to SYSCLKOUT GPIO35 (EQEP1A)
-    GpioCtrlRegs.GPBQSEL1.bit.GPIO37 = 0;   // Sync to SYSCLKOUT GPIO37 (EQEP1B)
-    GpioCtrlRegs.GPBQSEL2.bit.GPIO59 = 0;   // Sync to SYSCLKOUT GPIO59 (EQEP1I)
+    GpioCtrlRegs.GPAQSEL2.bit.GPIO20 = 0;   // Sync to SYSCLKOUT EQEP1A
+    GpioCtrlRegs.GPAQSEL2.bit.GPIO21 = 0;   // Sync to SYSCLKOUT EQEP1B
+    GpioCtrlRegs.GPAQSEL2.bit.GPIO23 = 0;   // Sync to SYSCLKOUT EQEP1I
 
-    GpioCtrlRegs.GPBMUX1.bit.GPIO35 = 1;    // Configure GPIO35 as EQEP1A
-    GpioCtrlRegs.GPBGMUX1.bit.GPIO35 = 2;
-    GpioCtrlRegs.GPBMUX1.bit.GPIO37 = 1;    // Configure GPIO37 as EQEP1B
-    GpioCtrlRegs.GPBGMUX1.bit.GPIO37 = 2;
-    GpioCtrlRegs.GPBMUX2.bit.GPIO59 = 3;    // Configure GPIO59 as EQEP1I
-    GpioCtrlRegs.GPBGMUX2.bit.GPIO59 = 2;
+    GpioCtrlRegs.GPAMUX2.bit.GPIO20 = 1;    // Configure GPIO20 as EQEP1A
+    //GpioCtrlRegs.GPBGMUX1.bit.GPIO20 = 2;
+    GpioCtrlRegs.GPAMUX2.bit.GPIO21 = 1;    // Configure GPIO21 as EQEP1B
+    //GpioCtrlRegs.GPAGMUX1.bit.GPIO21 = 2;
+    GpioCtrlRegs.GPAMUX2.bit.GPIO23 = 1;    // Configure GPIO23 as EQEP1I
+    //GpioCtrlRegs.GPAGMUX2.bit.GPIO23 = 2;
 #endif
+
 #ifdef ENCODER_USE_EQEP2
-    GpioCtrlRegs.GPAPUD.bit.GPIO14 = 0;     // Enable pull-up on GPIO14 (EQEP2A)
-    GpioCtrlRegs.GPAPUD.bit.GPIO15 = 0;     // Enable pull-up on GPIO15 (EQEP2B)
-    GpioCtrlRegs.GPAPUD.bit.GPIO26 = 0;     // Enable pull-up on GPIO26 (EQEP2I)
+    GpioCtrlRegs.GPBPUD.bit.GPIO54 = 0;     // Enable pull-up on EQEP2A
+    GpioCtrlRegs.GPBPUD.bit.GPIO55 = 0;     // Enable pull-up on EQEP2B
+    GpioCtrlRegs.GPBPUD.bit.GPIO56 = 0;     // Enable pull-up on EQEP2I
 
-    GpioCtrlRegs.GPAQSEL1.bit.GPIO14 = 0;   // Sync to SYSCLKOUT GPIO14 (EQEP2A)
-    GpioCtrlRegs.GPAQSEL1.bit.GPIO15 = 0;   // Sync to SYSCLKOUT GPIO15 (EQEP2B)
-    GpioCtrlRegs.GPAQSEL2.bit.GPIO26 = 0;   // Sync to SYSCLKOUT GPIO26 (EQEP2I)
+    GpioCtrlRegs.GPBQSEL2.bit.GPIO54 = 0;   // Sync to SYSCLKOUT EQEP2A
+    GpioCtrlRegs.GPBQSEL2.bit.GPIO55 = 0;   // Sync to SYSCLKOUT EQEP2B
+    GpioCtrlRegs.GPBQSEL2.bit.GPIO56 = 0;   // Sync to SYSCLKOUT EQEP2I
 
-    GpioCtrlRegs.GPAMUX1.bit.GPIO14 = 2;    // Configure GPIO14 as EQEP2A
-    GpioCtrlRegs.GPAGMUX1.bit.GPIO14 = 2;
-    GpioCtrlRegs.GPAMUX1.bit.GPIO15 = 2;    // Configure GPIO15 as EQEP2B
-    GpioCtrlRegs.GPAGMUX1.bit.GPIO15 = 2;
-    GpioCtrlRegs.GPAMUX2.bit.GPIO26 = 2;    // Configure GPIO26 as EQEP2I
-    GpioCtrlRegs.GPAGMUX2.bit.GPIO26 = 0;
+    GpioCtrlRegs.GPBMUX1.bit.GPIO54 = 2;    // Configure GPIO54 as EQEP2A
+    //GpioCtrlRegs.GPAGMUX1.bit.GPIO14 = 2;
+    GpioCtrlRegs.GPBMUX1.bit.GPIO55 = 2;    // Configure GPIO55 as EQEP2B
+    //GpioCtrlRegs.GPAGMUX1.bit.GPIO15 = 2;
+    GpioCtrlRegs.GPBMUX2.bit.GPIO56 = 2;    // Configure GPIO56 as EQEP2I
+    //GpioCtrlRegs.GPAGMUX2.bit.GPIO26 = 0;
 #endif
 
     EDIS;

@@ -24,7 +24,7 @@
 // SOFTWARE.
 
 
-#include "F28x_Project.h"
+#include "DSP28x_Project.h"
 #include "Configuration.h"
 #include "SanityCheck.h"
 #include "ControlPanel.h"
@@ -106,7 +106,7 @@ void main(void)
 
     // Set up the CPU0 timer ISR
     EALLOW;
-    PieVectTable.TIMER0_INT = &cpu_timer0_isr;
+    PieVectTable.TINT0 = &cpu_timer0_isr;
     EDIS;
 
     // initialize the CPU timer

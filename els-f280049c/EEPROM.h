@@ -27,7 +27,7 @@
 #ifndef __EEPROM_H
 #define __EEPROM_H
 
-#include "F28x_Project.h"
+#include "DSP28x_Project.h"
 #include "SPIBus.h"
 #include "Configuration.h"
 
