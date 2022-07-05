@@ -45,21 +45,21 @@ void StepperDrive :: initHardware(void)
 {
     //
     // Configure GPIO pins for output
-    // GPIO0 = Step
-    // GPIO1 = Direction
-    // GPIO6 - Enable
-    // GPIO
+    // GPIO6 = Step
+    // GPIO7 = Direction
+    // GPIO8 = Enable
+    // GPIO9 = Alarm (input)
     //
     EALLOW;
-    GpioCtrlRegs.GPAMUX1.bit.GPIO0 = 0;
-    GpioCtrlRegs.GPAMUX1.bit.GPIO1 = 0;
     GpioCtrlRegs.GPAMUX1.bit.GPIO6 = 0;
     GpioCtrlRegs.GPAMUX1.bit.GPIO7 = 0;
+    GpioCtrlRegs.GPAMUX1.bit.GPIO8 = 0;
+    GpioCtrlRegs.GPAMUX1.bit.GPIO9 = 0;
 
-    GpioCtrlRegs.GPADIR.bit.GPIO0 = 1;
-    GpioCtrlRegs.GPADIR.bit.GPIO1 = 1;
     GpioCtrlRegs.GPADIR.bit.GPIO6 = 1;
-    GpioCtrlRegs.GPADIR.bit.GPIO7 = 0; // input
+    GpioCtrlRegs.GPADIR.bit.GPIO7 = 1;
+    GpioCtrlRegs.GPADIR.bit.GPIO8 = 1;
+    GpioCtrlRegs.GPADIR.bit.GPIO9 = 0; // input
 
     GPIO_CLEAR_STEP;
     GPIO_CLEAR_DIRECTION;

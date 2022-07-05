@@ -31,10 +31,10 @@
 #include "Configuration.h"
 
 
-#define STEP_PIN GPIO0
-#define DIRECTION_PIN GPIO1
-#define ENABLE_PIN GPIO6
-#define ALARM_PIN GPIO7
+#define STEP_PIN GPIO6
+#define DIRECTION_PIN GPIO7
+#define ENABLE_PIN GPIO8
+#define ALARM_PIN GPIO9
 
 #define GPIO_SET(pin) GpioDataRegs.GPASET.bit.pin = 1
 #define GPIO_CLEAR(pin) GpioDataRegs.GPACLEAR.bit.pin = 1
