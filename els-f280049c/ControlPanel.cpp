@@ -37,10 +37,10 @@
 
 
 // Lower the TM1638 CS (STB) line
-#define CS_ASSERT GpioDataRegs.GPBCLEAR.bit.GPIO33 = 1
+#define CS_ASSERT GpioDataRegs.GPBCLEAR.bit.GPIO52 = 1
 
 // Raise the TM1638 CS (STB) line
-#define CS_RELEASE GpioDataRegs.GPBSET.bit.GPIO33 = 1
+#define CS_RELEASE GpioDataRegs.GPBSET.bit.GPIO52 = 1
 
 
 ControlPanel :: ControlPanel(SPIBus *spiBus)
@@ -60,9 +60,9 @@ void ControlPanel :: initHardware(void)
 {
     EALLOW;
 
-    // use GPIO33 as the chip select so we can control it ourselves
-    GpioCtrlRegs.GPBMUX1.bit.GPIO33 = 0x0;      // SELECT GPIO33
-    GpioCtrlRegs.GPBDIR.bit.GPIO33 = 1;         // output
+    // use GPIO52 as the chip select so we can control it ourselves
+    GpioCtrlRegs.GPBMUX2.bit.GPIO52 = 0x0;      // SELECT GPIO33
+    GpioCtrlRegs.GPBDIR.bit.GPIO52 = 1;         // output
     CS_RELEASE;                                 // set it to high
 
     EDIS;
