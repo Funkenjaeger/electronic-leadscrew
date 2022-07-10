@@ -96,7 +96,7 @@
 //================================================================================
 
 // Encoder resolution (counts per revolution)
-#define ENCODER_RESOLUTION 4096
+#define ENCODER_RESOLUTION 5461.333 //= 4096 * 40 / 30 (40T spindle gear x 30T encoder gears)
 
 // Which encoder input to use
 #define ENCODER_USE_EQEP1
