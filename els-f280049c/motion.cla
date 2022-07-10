@@ -1,0 +1,97 @@
+//###########################################################################
+// Description:
+//
+// Task 1: Implements an FIR_ORDER+1 tap FIR filter
+//
+//###########################################################################
+
+
+#include "F28x_Project.h"
+#include "cla_shared.h"
+
+// globals
+int16_t filter_in;
+
+//Task 1 :
+__attribute__((interrupt))  void Cla1Task1 ( void )
+{
+    //Local Variables
+    int16_t i;
+            
+    __mdebugstop();
+   
+    filter_out = 0.0;
+    filter_in  = AdcaResultRegs.ADCRESULT0 - (1 << 11); // Read ADC value minus bias
+    
+    //Shift the delay line to the right by 1
+    #pragma UNROLL(FILTER_LENGTH-1)
+    for(i = FILTER_LENGTH-1; i > 0; i--){
+        D[i] = D[i-1];
+        //Multiply coefficients with the delay line and accumulate
+        filter_out   += coeffs[i] * D[i];
+    }
+    
+    __mdebugstop();
+    //Get adc input into start of the delay line
+    //note the adc input is simulated in software
+    D[0] = (float)filter_in; //convert to single precision float
+    filter_out  += coeffs[0] * D[0];
+
+    if(runFFT == 1)
+    {
+    	// Treat the 1024 point real data as 512 point complex and
+		// run an FFT on it
+    	__mdebugstop();
+    	CLA_CFFT_run512Pt();
+
+		// "Unpack" the 512 point complex spectrum to get half the
+		// spectrum of the original (real only) data. The user may
+		// use the conjugate symmetry property of the FFT of real
+		// signals to determine the latter half of the spectrum
+		__mdebugstop();
+		CLA_CFFT_unpack512Pt();
+
+		// Signal the magnitude function
+		__mdebugstop();
+		runFFT = 2;
+    }
+}
+
+__attribute__((interrupt))  void Cla1Task2 ( void )
+{
+	
+}
+__attribute__((interrupt))  void Cla1Task3 ( void )
+{
+	
+}
+__attribute__((interrupt))  void Cla1Task4 ( void )
+{
+	
+}
+__attribute__((interrupt))  void Cla1Task5 ( void )
+{
+	
+}
+__attribute__((interrupt))  void Cla1Task6 ( void )
+{
+	
+}
+__attribute__((interrupt))  void Cla1Task7 ( void )
+{
+	
+}
+
+// Task 8: initialize things
+__attribute__((interrupt))  void Cla1Task8 ( void )
+{
+	/*// Locals
+	int16_t i;
+
+    __mdebugstop();
+	#pragma UNROLL(FILTER_LENGTH)
+	for(i = 0; i < FILTER_LENGTH; i++){
+        D[i] = 0.0;
+    }*/
+}
+
