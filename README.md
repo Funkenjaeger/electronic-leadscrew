@@ -1,5 +1,27 @@
 # Clough42 Lathe Electronic Leadscrew Controller
 
+> ### About this fork (archived)
+>
+> This is Funkenjaeger's fork of [clough42/electronic-leadscrew](https://github.com/clough42/electronic-leadscrew),
+> used in 2022 to run an ELS on a manual lathe. **It is no longer developed.** The work continued on
+> different hardware — an STM32-based controller — in
+> [reflex-fw](https://github.com/Funkenjaeger/reflex-fw) (firmware) and
+> [reflex-ui](https://github.com/Funkenjaeger/reflex-ui) (Raspberry Pi UI), which is where the ELS
+> feature set now lives.
+>
+> `master` tracks upstream. This fork's own history is preserved on these branches, none of which are
+> finished work:
+>
+> | Branch | What it holds |
+> |---|---|
+> | `archive/2022-my-lathe` | Configuration adapted to a specific lathe (`Configuration.h`, `SanityCheck.h`) |
+> | `archive/2022-f28069m-port` | Port to the F28069M LaunchPad variant |
+> | `cla` | Migration of motion control onto the C2000 CLA coprocessor |
+> | `archive/2022-wip-cla-motion` | Uncommitted CLA work-in-progress, snapshotted from a stash. Diverges from `cla` rather than continuing it |
+> | `archive/2022-wip-stepper-tweaks` | Uncommitted tweaks to `StepperDrive`, `EEPROM`, `ControlPanel`, snapshotted from a stash |
+>
+> Everything below is upstream's README, retained unchanged.
+
 This is the firmware for a lathe electronic leadscrew controller.  The goal is to replace the change
 gears or gearbox on a metalworking lathe with a stepper motor controlled electronically based on an encoder on the
 lathe spindle.  The electronic controller allows setting different virtual gear ratios for feeds and threading.

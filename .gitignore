@@ -35,3 +35,7 @@
 .jxbrowser-data
 RemoteSystemsTempFiles
 
+# Doxygen output (regenerable; 6113 files were sitting untracked here)
+els-f280049c/html/
+els-f280049c/latex/
+
